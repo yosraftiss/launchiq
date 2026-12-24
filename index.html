@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>LaunchIQ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Choisir le prochain soin à lancer à partir d'un million d'avis de clientes.">
+<meta name="author" content="Yosra Ftiss">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="LaunchIQ">
+<meta property="og:title" content="LaunchIQ : quel soin lancer, pour qui et à quel prix ?">
+<meta property="og:description" content="Une application de Business Intelligence qui lit un million d'avis de clientes et recommande un produit à lancer.">
+<meta property="og:url" content="https://yosraftiss.github.io/launchiq/">
+<meta property="og:image" content="https://yosraftiss.github.io/launchiq/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239e1238'/%3E%3Cpath d='M10 7h5v13h8v5H10z' fill='%23ffe1df'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<div id="vitrine" class="vitrine">
+  <header class="v-tete">
+    <a class="logo" href="#" aria-label="LaunchIQ, accueil"><i aria-hidden="true"></i>LaunchIQ</a>
+    <nav aria-label="Présentation"><button type="button" data-ancre="histoire">Comment ça marche</button><button type="button" data-ancre="v-outils">Les outils</button><button type="button" data-ancre="v-limites">Les données</button></nav>
+    <a class="b b-clair" href="#tableau">Ouvrir l'application</a>
+  </header>
+  <div role="main">
+  <div class="v-hero">
+    <div class="v-texte">
+      <h1>Quel soin lancer ? Un million d'avis ont déjà la réponse.</h1>
+      <p>LaunchIQ lit les avis des clientes, trouve les produits qui déçoivent et te dit quoi lancer, à quel prix et avec quelle formule.</p>
+      <form id="v-question" class="v-question"><label class="evite" for="v-champ">Ta question</label><input id="v-champ" autocomplete="off" placeholder="Quel produit lancer pour peau grasse ?"><button class="b b-encre" type="submit">Demander</button></form>
+      <button type="button" class="b b-clair v-film" data-action="film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Voir la vidéo, 1 minute</button>
+    </div>
+    <div class="nuancier-cadre">
+      <div id="nuancier" class="nuancier" aria-hidden="true"></div>
+      <p class="nuancier-legende">Chaque carré est un segment : une catégorie, un type de peau, un prix. Plus il est clair, meilleure est l'opportunité.<span id="nuancier-legende"></span></p>
+    </div>
+  </div>
+  <div class="histoire" id="histoire">
+    <div class="histoire-cadre"><canvas id="histoire-essaim" role="img" aria-label="Les segments du marché changent de place : grille, carte, classement, puis meilleure piste"></canvas><p id="histoire-legende" class="histoire-legende"></p></div>
+    <ol id="histoire-pas"></ol>
+  </div>
+  <div class="v-outils" id="v-outils">
+    <h2>Ce que tu peux faire</h2>
+    <div class="v-grille" id="v-grille"></div>
+  </div>
+  <div class="v-limites" id="v-limites">
+    <h2>Des chiffres vérifiables</h2>
+    <p id="v-source"></p>
+    <a class="b b-clair" href="#recommandations">Trouver un produit à lancer</a>
+  </div>
+  </div>
+  <footer class="v-pied"><span>LaunchIQ, projet personnel de Yosra Ftiss</span><span>Données : Nady Inky, Kaggle, CC BY 4.0</span></footer>
+</div>
+
+<div id="appli" class="appli" hidden>
+  <aside class="rail" aria-label="Menu"><a class="logo" href="#" aria-label="LaunchIQ, accueil"><i aria-hidden="true"></i><span>LaunchIQ</span></a><nav id="menu" aria-label="Application"></nav><p class="rail-pied" id="rail-pied"></p></aside>
+  <div class="scene">
+    <header class="barre">
+      <button type="button" class="recherche" id="ouvrir-commande"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Chercher une page, un produit, une question</span><kbd>Ctrl K</kbd></button>
+      <span id="etat-demo" class="etat-demo" hidden>Données simulées</span>
+      <button type="button" class="b b-doux" id="compte"></button>
+    </header>
+    <main id="contenu" tabindex="-1"></main>
+  </div>
+  <nav id="menu-bas" class="menu-bas" aria-label="Application"></nav>
+</div>
+<div id="bulle" class="bulle">
+  <section id="bulle-panneau" class="bulle-panneau" aria-label="Assistant LaunchIQ" hidden>
+    <header><div><b>Assistant</b><span id="bulle-contexte"></span></div><button type="button" data-action="nouveau-chat" title="Nouvelle conversation" aria-label="Nouvelle conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-action="bulle-page" title="Ouvrir en grand" aria-label="Ouvrir l'assistant en grand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button><button type="button" data-action="bulle-fermer" title="Réduire" aria-label="Réduire l'assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></header>
+    <div id="bulle-fil" class="bulle-fil" aria-live="polite"></div>
+    <div id="bulle-idees" class="bulle-idees"></div>
+    <form id="bulle-demande"><label class="evite" for="bulle-question">Ta question</label><input id="bulle-question" autocomplete="off" maxlength="300" placeholder="Écris ta question"><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+  </section>
+  <button type="button" id="bulle-ouvrir" class="bulle-bouton" data-action="bulle-ouvrir" aria-expanded="false" aria-controls="bulle-panneau" aria-label="Ouvrir l'assistant"><i aria-hidden="true"></i><span>Une question ?</span></button>
+</div>
+<dialog id="fenetre" class="fenetre"></dialog>
+<dialog id="menu-tout" class="menu-tout"></dialog>
+<dialog id="presentation" class="presentation" aria-label="Présentation du projet"></dialog>
+<dialog id="commande" class="commande"><form method="dialog"><label class="evite" for="commande-champ">Chercher</label><input id="commande-champ" autocomplete="off" placeholder="Page, produit ou question"><div id="commande-liste"></div></form></dialog>
+<div id="messages" class="messages" role="status" aria-live="polite"></div>
+<script src="libs/echarts.min.js"></script>
+<script src="moteur.js"></script>
+<script src="assistant.js"></script>
+<script src="exports.js"></script>
+<script src="essaim.js"></script>
+<script src="pages.js"></script>
+<script src="recit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
